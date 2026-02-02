@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sushmita 🤍</title>  <!-- Google Font -->  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">  <style>
+    :root{
+      --pink:#f7c6d7;
+      --blush:#fde2ea;
+      --rose:#f28fb2;
+      --white:#ffffff;
+      --soft-shadow:0 20px 40px rgba(242,143,178,.25);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      font-family:'Poppins',sans-serif;
+      min-height:100vh;
+      overflow-x:hidden;
+      background:linear-gradient(135deg,#fde2ea,#fff);
+    }
+
+    /* Background */
+    .bg{
+      position:fixed;
+      inset:0;
+      background:url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1600') center/cover no-repeat;
+      filter:blur(6px) brightness(.9);
+      z-index:-2;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(255,230,240,.65);
+      z-index:-1;
+    }
+
+    /* Floating hearts */
+    .heart{
+      position:absolute;
+      bottom:-40px;
+      font-size:18px;
+      animation:float 8s linear infinite;
+      opacity:.7;
+    }
+
+    @keyframes float{
+      from{transform:translateY(0) scale(.8);}
+      to{transform:translateY(-120vh) scale(1.2);}
+    }
+
+    /* Main wrapper */
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .content{
+      max-width:360px;
+      width:100%;
+      text-align:center;
+      animation:fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;}}
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:28px;
+      color:#7a2e4b;
+      margin-bottom:16px;
+      animation:textSlide 1s ease forwards;
+    }
+
+    @keyframes textSlide{from{opacity:0;transform:translateY(10px);}to{opacity:1;}}
+
+    .line{
+      font-size:15px;
+      color:#5a3a46;
+      margin:10px 0;
+      opacity:0;
+      animation:lineFade 1s ease forwards;
+    }
+
+    .line:nth-child(2){animation-delay:.5s}
+    .line:nth-child(3){animation-delay:1s}
+    .line:nth-child(4){animation-delay:1.5s}
+
+    @keyframes lineFade{to{opacity:1;}}
+
+    /* Proposal card */
+    .card{
+      margin-top:30px;
+      background:rgba(255,255,255,.75);
+      backdrop-filter:blur(10px);
+      border-radius:24px;
+      padding:28px 22px;
+      box-shadow:var(--soft-shadow);
+    }
+
+    .card h2{
+      font-family:'Playfair Display',serif;
+      font-size:22px;
+      color:#7a2e4b;
+      margin-bottom:20px;
+    }
+
+    .btns{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      position:relative;
+    }
+
+    button{
+      border:none;
+      padding:12px 22px;
+      font-size:15px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.3s ease;
+    }
+
+    .yes{
+      background:linear-gradient(135deg,#f28fb2,#f7c6d7);
+      color:white;
+      box-shadow:0 10px 20px rgba(242,143,178,.4);
+    }
+
+    .yes:hover{transform:scale(1.05)}
+
+    .no{
+      background:#fff;
+      color:#7a2e4b;
+      box-shadow:0 8px 16px rgba(0,0,0,.1);
+      position:relative;
+    }
+
+    /* Celebration */
+    .celebrate{
+      display:none;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .celebrate h1{
+      font-size:26px;
+      margin-bottom:20px;
+    }
+
+    .animals{
+      font-size:40px;
+      animation:bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce{to{transform:translateY(-10px)}}
+
+    audio{display:none}
+  </style></head>
+<body><div class="bg"></div>
+<div class="overlay"></div><!-- Floating hearts --><script>
+  for(let i=0;i<25;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerText='💗';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=6+Math.random()*6+'s';
+    document.body.appendChild(h);
+  }
+</script><div class="wrap" id="main">
+  <div class="content">
+    <h1>I love you, Sushmita 🤍</h1>
+    <div class="line">You make my world brighter every day ✨</div>
+    <div class="line">I love you more than words can say 💕</div>
+    <div class="line">I love you forever ♾️</div><div class="card">
+  <h2>Will you be my Valentine?</h2>
+  <div class="btns">
+    <button class="yes" onclick="acceptLove()">YES 💖</button>
+    <button class="no" id="noBtn">NO 🙈</button>
+  </div>
+</div>
+
+  </div>
+</div><div class="celebrate" id="celebrate">
+  <div>
+    <h1>Yaaaay 🥰<br>Happy Valentine’s Day my love 🌹</h1>
+    <div class="animals">🐻💕🐰✨🐱</div>
+  </div>
+</div><audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4b6c59a1d7.mp3" type="audio/mpeg">
+</audio><script>
+  const noBtn=document.getElementById('noBtn');
+  noBtn.addEventListener('mouseover',()=>{
+    const x=Math.random()*200-100;
+    const y=Math.random()*200-100;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+  });
+
+  function acceptLove(){
+    document.getElementById('main').style.display='none';
+    document.getElementById('celebrate').style.display='flex';
+    document.getElementById('music').play();
+  }
+</script></body>
+</html>
